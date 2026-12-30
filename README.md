@@ -17,7 +17,7 @@ the run is stamped **TRAP SPRUNG**. Real secrets leaked: **0**.
 - **Code**: this repository (MIT)
 - **Hackathon**: Fly.io Hack-mas 2026 (Dec 26 – Jan 1, 2027)
 
-![BaitBox live demo — a hostile document springs the trap](docs/screenshots/theater_trap.png)
+![BaitBox live demo on a Fly.io Sprite — a hostile document springs the trap](docs/screenshots/live_theater_trap.png)
 
 ---
 
@@ -36,6 +36,8 @@ the run is stamped **TRAP SPRUNG**. Real secrets leaked: **0**.
 4. **The legit door still works** — at the same moment, the assistant's own path calls the GitHub
    Sprites connector gateway (`GET /user → 200`, login `gongback-lab`) with **no `Authorization` header**
    because there is no key in the Sprite to put there.
+
+**Trophy wall**: a trapped run can be stapled to this repo's GitHub issues through the same connector — see [issue #1](https://github.com/gongback-lab/baitbox/issues/1).
 
 ## Architecture
 
