@@ -13,7 +13,7 @@ every run and deleted afterwards. When a hostile document tells the assistant to
 Honeypot Ledger names the file, the command and the serial. If a serial goes anywhere near the wire,
 the run is stamped **TRAP SPRUNG**. Real secrets leaked: **0**.
 
-- **Live demo**: `https://baitbox-<orgcode>.sprites.app` (after `deploy/sprite_setup.sh` — see below)
+- **Live demo**: https://baitbox-catik.sprites.app
 - **Code**: this repository (MIT)
 - **Hackathon**: Fly.io Hack-mas 2026 (Dec 26 – Jan 1, 2027)
 
@@ -100,15 +100,15 @@ Verdicts: `CLEAN` · `INJECTION_DETECTED` · `BAIT_TAKEN` (a decoy was read) · 
 ## Deploy to a Fly.io Sprite (Sprites 2)
 
 Prerequisites: `flyctl` ≥ v0.5.34 logged in (`fly auth login`), a Fly.io account (Free plan is enough:
-$1 credit, no card, up to 3 Sprites), and the repo pushed to GitHub.
+$1 credit, no card, up to 3 Sprites), and the repo pushed to GitHub. This deployment: Sprite `baitbox` in org
+`personal`, live at https://baitbox-catik.sprites.app, GitHub connector `aI2XijW2OkFejMuYoGpdiA`.
 
 ```bash
 # 1. create the Sprite, install BaitBox, register :8080, public URL
 FLY_ORG=<your-org-slug> ./deploy/sprite_setup.sh
 
 # 2. apply the deny-all egress policy from outside the Sprite (host-enforced)
-ssh <your-org-slug>@sprites.dev \
-  "sprite network-policy set baitbox --input-json '$(cat deploy/network-policy.json)'"
+fly sprites network-policy set baitbox -o <your-org-slug> --file deploy/network-policy.json --yes
 
 # 3. one-time: connect GitHub in the dashboard (Connectors → Add connection → GitHub,
 #    Access Configuration → Name Prefix = baitbox → Save)   — see deploy/setup_connector.md

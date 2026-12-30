@@ -10,7 +10,7 @@ say "identity"
 hostname; whoami; pwd
 
 say "sprite-env: connectors find github"
-FIND_JSON="$(sprite-env connectors find github --json 2>&1 || true)"
+FIND_JSON="$(sprite-env connectors find github 2>&1 || true)"
 echo "$FIND_JSON" | head -c 1500; echo
 
 say "gateway list (no auth)"

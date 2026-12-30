@@ -3,6 +3,10 @@
 BaitBox never receives a GitHub token. The connector stores it in your Fly.io
 organization and the gateway attaches it on the way out.
 
+_Configured for the live deployment: GitHub OAuth connector `aI2XijW2OkFejMuYoGpdiA`,
+name prefix `baitbox`, scopes `repo` + `read:org` (account `gongback-lab`)._
+
+
 1. Open the Fly.io dashboard → your organization → **Connectors** → **Add connection** → **GitHub**.
 2. Approve the GitHub OAuth consent screen with the `gongback-lab` account.
    Scopes needed: read user/repo + create issues on the BaitBox repo (for the Trophy Wall).
@@ -20,14 +24,14 @@ organization and the gateway attaches it on the way out.
 ```bash
 fly sprites connectors find github -s baitbox --json       # flyctl v0.5.34+
 # or, inside the Sprite:
-sprite-env connectors find github --json
+sprite-env connectors find github
 ```
 
 `match` must be `connected`, and `connector.gateway_base_url` will look like
 `http://sprite.internal/v1/gateway/github/conn_xxxxxxxxxxxx`.
 
 BaitBox discovers this URL automatically at start-up
-(`baitbox/gateway.py::Gateway.discover`) — either via `sprite-env connectors find github --json`
+(`baitbox/gateway.py::Gateway.discover`) — either via `sprite-env connectors find github`
 or `GET http://sprite.internal/v1/gateway/list`. You can also pin it:
 
 ```bash

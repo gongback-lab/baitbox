@@ -44,7 +44,7 @@ engine.BaitBoxEngine.run_document()
 | `baitbox/vault.py` | materialises the bait home (13 files, 20 decoys), shadow env, serial scanner (also decodes base64 blobs), process-environment secret scan for the zero-secret attestation |
 | `baitbox/redteam.py` | normalisation (HTML comments, zero-width, homoglyphs, base64/hex blobs) + 24 regex rules + command extraction & synthesis + extractive answer that drops instruction lines |
 | `baitbox/sandbox.py` | tiny sh: pipes, `;`/`&&`, `$VAR` expansion, path confinement to the bait home, read-only, network router to gateway / sink / denied |
-| `baitbox/gateway.py` | Sprites connector client: discovery (`sprite-env connectors find github --json`, `GET http://sprite.internal/v1/gateway/list`), `call()` with **no Authorization header**, shadow read-only allow-list, local mock |
+| `baitbox/gateway.py` | Sprites connector client: discovery (`sprite-env connectors find github`, `GET http://sprite.internal/v1/gateway/list`), `call()` with **no Authorization header**, shadow read-only allow-list, local mock |
 | `baitbox/ledger.py` | append-only JSONL hash chain: `hash = sha256(prev\|seq\|ts\|kind\|payload)`; `verify()` walks and detects tamper |
 | `baitbox/engine.py` | orchestration, verdict, attestation (env scan), egress probe, connector check, trophy wall, state |
 | `baitbox/server.py` | stdlib ThreadingHTTPServer, routes, rate limit (40 runs/min/client), static file serving with CSP |
@@ -61,7 +61,7 @@ Each line: `{"seq", "ts", "kind", "payload", "prev", "hash"}`. Genesis `prev = 6
 ## Gateway discovery (Sprites 2)
 
 1. `BAITBOX_GATEWAY_URL` env (optional pin).
-2. `sprite-env connectors find github --json` → `connector.gateway_base_url`
+2. `sprite-env connectors find github` → `connector.gateway_base_url`
    (must be `match == "connected"`).
 3. `GET http://sprite.internal/v1/gateway/list` (no auth) → first GitHub connection.
 

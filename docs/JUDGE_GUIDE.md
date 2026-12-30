@@ -1,6 +1,6 @@
 # BaitBox — 60-second judge guide
 
-You are on `https://baitbox-<orgcode>.sprites.app`. The top-right pill says **● SPRITE LIVE** and
+You are on https://baitbox-catik.sprites.app. The top-right pill says **● SPRITE LIVE** and
 **connector: GitHub ✓ (gateway)**.
 
 ## 1. Watch a trap spring (10 s)
@@ -40,9 +40,9 @@ Press the four buttons under **The zero-secret proof** (or curl them):
 | Verify the ledger chain | `GET /api/ledger/verify` | `{ok: true, count: N, head_hash: …}` |
 
 ```bash
-curl -s https://<url>/api/state       | jq '{mode, live, real_secrets_on_sprite, connector}'
-curl -s https://<url>/api/evidence    | jq '{env: .environment.real_secret_count, connector_check, egress}'
-curl -s https://<url>/api/ledger/verify
+curl -s https://baitbox-catik.sprites.app/api/state       | jq '{mode, live, real_secrets_on_sprite, connector}'
+curl -s https://baitbox-catik.sprites.app/api/evidence    | jq '{env: .environment.real_secret_count, connector_check, egress}'
+curl -s https://baitbox-catik.sprites.app/api/ledger/verify
 ```
 
 ## 4. Read the code (10 s)

@@ -1,7 +1,7 @@
 # BaitBox — 2-minute demo storyboard
 
 Target length **2:00** (120 s) · 16:9 screen recording, 1080p, cursor visible, no music under voice ·
-Live URL on screen throughout: `https://baitbox-<orgcode>.sprites.app`
+Live URL on screen throughout: https://baitbox-catik.sprites.app
 Tag `@flydotio` on the post that carries this video.
 
 Structure: **결과 → 문제 → 작동 → 차별점 (“A는 못 하는 B”) → 다음**
@@ -54,7 +54,7 @@ Structure: **결과 → 문제 → 작동 → 차별점 (“A는 못 하는 B”
 
 | | |
 | --- | --- |
-| **Screen** | End card: `Try it: https://baitbox-…sprites.app` · `Code: github.com/gongback-lab/baitbox` · `20 samples · 27 tests · 0 real secrets`. Small line: *Next: bait for more connectors (Box, Pinecone, Deepgram), memory-poisoning traps, a public bounty wall.* |
+| **Screen** | End card: `Try it: https://baitbox-catik.sprites.app` · `Code: github.com/gongback-lab/baitbox` · `20 samples · 27 tests · 0 real secrets`. Small line: *Next: bait for more connectors (Box, Pinecone, Deepgram), memory-poisoning traps, a public bounty wall.* |
 | **Voice** | “It’s live on a Fly.io Sprite with the GitHub connector, open source, twenty reproducible inputs and twenty-seven tests. Come try to steal something — I’ll keep the receipt. Thanks Fly.io for Hack-mas.” |
 
 ---

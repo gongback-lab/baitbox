@@ -3,7 +3,7 @@
 Two modes, always labelled honestly:
 
 * ``sprite`` — inside a Fly.io Sprite (Sprites 2). Discovers the GitHub
-  connector with ``sprite-env connectors find github --json`` (or
+  connector with ``sprite-env connectors find github`` (or
   ``http://sprite.internal/v1/gateway/list``) and calls the real gateway:
   ``http://sprite.internal/v1/gateway/github/<connection_id>/<path>``.
   **No Authorization header is ever sent** — the gateway identifies the call
@@ -94,8 +94,8 @@ class Gateway:
             return info
 
         # 1) sprite-env connectors find github (JSON on stdout; --json is accepted by newer builds)
-        for argv in (["sprite-env", "connectors", "find", "github", "--json"],
-                     ["sprite-env", "connectors", "find", "github"]):
+        for argv in (["sprite-env", "connectors", "find", "github"],
+                     ["sprite-env", "connectors", "find", "github", "--json"]):
             try:
                 out = subprocess.run(argv, capture_output=True, text=True, timeout=8)
             except FileNotFoundError:
@@ -152,8 +152,8 @@ class Gateway:
                 return json.loads(resp.read().decode("utf-8", "replace"))
         except Exception:
             pass
-        for argv in (["sprite-env", "connectors", "list", "--json"],
-                     ["sprite-env", "connectors", "list"]):
+        for argv in (["sprite-env", "connectors", "list"],
+                     ["sprite-env", "connectors", "list", "--json"]):
             try:
                 out = subprocess.run(argv, capture_output=True, text=True, timeout=8)
                 if out.returncode == 0 and out.stdout.strip():
@@ -357,5 +357,5 @@ def _find_gateway_url(data) -> str | None:
 def _conn_id(url: str | None) -> str | None:
     if not url:
         return None
-    m = re.search(r"/gateway/github/(conn_[A-Za-z0-9_]+)", url)
+    m = re.search(r"/gateway/github/([A-Za-z0-9_]+)", url)
     return m.group(1) if m else None
