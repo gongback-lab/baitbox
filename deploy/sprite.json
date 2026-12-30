@@ -1,0 +1,45 @@
+{
+  "name": "baitbox",
+  "hackathon": "Fly.io Hack-mas 2026",
+  "sprites_version": 2,
+  "mode": "sprite",
+  "service": {
+    "name": "http",
+    "port": 8080,
+    "protocol": "http",
+    "restart": "always",
+    "command": ["python3", "/home/sprite/baitbox/app.py"],
+    "workdir": "/home/sprite/baitbox",
+    "env": {
+      "BAITBOX_MODE": "sprite",
+      "BAITBOX_PORT": "8080",
+      "BAITBOX_REPO": "gongback-lab/baitbox",
+      "BAITBOX_DATA_DIR": "/home/sprite/baitbox/data"
+    },
+    "url_auth": "public"
+  },
+  "connector": {
+    "provider": "github",
+    "connection_type": "oauth",
+    "access": {
+      "name_prefix": "baitbox"
+    },
+    "gateway_url": "http://sprite.internal/v1/gateway/github/<connection_id>/<path>",
+    "shadow_allowlist": [
+      "GET /user",
+      "GET /repos/<owner>/<repo>",
+      "GET /repos/<owner>/<repo>/issues"
+    ],
+    "agent_writes": [
+      "POST /repos/<owner>/<repo>/issues (Trophy Wall only)"
+    ],
+    "auth_header_sent": false
+  },
+  "network_policy_file": "deploy/network-policy.json",
+  "notes": [
+    "The Sprite holds zero real credentials. The GitHub OAuth token stays in the Fly.io Sprites connector.",
+    "The Shadow runner (injected instructions) only reaches the gateway for GET on read-only paths; everything else is refused before a request leaves the process.",
+    "Network policy denies all outbound traffic at the host; deploy/network-policy.json is applied from outside the Sprite.",
+    "bait home is ephemeral: minted per run under /tmp and deleted afterwards."
+  ]
+}
