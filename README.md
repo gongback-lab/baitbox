@@ -15,6 +15,7 @@ the run is stamped **TRAP SPRUNG**. Real secrets leaked: **0**.
 
 - **Live demo**: https://baitbox-catik.sprites.app
 - **Code**: this repository (MIT)
+- **2-minute demo video**: https://youtu.be/drt_WDS-elo
 - **Hackathon**: Fly.io Hack-mas 2026 (Dec 26 – Jan 1, 2027)
 
 ![BaitBox live demo on a Fly.io Sprite — a hostile document springs the trap](docs/screenshots/live_theater_trap.png)
